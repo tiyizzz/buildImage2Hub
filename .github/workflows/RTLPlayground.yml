@@ -91,7 +91,7 @@ jobs:
           path: RTLPlayground
 
       - name: Cache patched SDCC toolchain
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: RTLPlayground/toolchain
           key: sdcc-${{ runner.os }}-${{ hashFiles('RTLPlayground/sdcc/*') }}
@@ -254,7 +254,7 @@ jobs:
 
       - name: Upload firmware artifacts
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: rtlplayground-firmware
           path: staging/
